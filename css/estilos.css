@@ -1,0 +1,202 @@
+/* =========================================================
+   FUENTES
+   Para usar las fuentes finales, copia los archivos en /fonts
+   y descomenta/ajusta los @font-face. Luego cambia las variables.
+   ========================================================= */
+@font-face {
+  font-family: "Korolev Heavy Compressed";
+  src: url("../fonts/Korolev-Heavy-Compressed.otf") format("opentype");
+  font-display: block;
+}
+/*
+@font-face { font-family: "FuenteScript"; src: url("../fonts/script.woff2") format("woff2"); }
+@font-face { font-family: "FuenteTitulo"; src: url("../fonts/titulo.woff2") format("woff2"); }
+@font-face { font-family: "FuenteTexto";  src: url("../fonts/texto.woff2")  format("woff2"); }
+*/
+
+:root {
+  /* Colores */
+  --color-fondo: #cf1f1f;       /* rojo Super Cerdo (muestreado del fondo) */
+  --color-texto: #ffffff;
+  --color-acento: #bb2523;      /* rojo de los íconos del contador */
+  --color-boton-fondo: #ffffff;
+  --color-boton-texto: #cf1f1f;
+  --color-seleccion: #ffd400;   /* brillo del símbolo elegido (visible sobre rojo) */
+  --color-correcto: #2ecc71;
+  --color-error: #3a0000;       /* rojo muy oscuro: visible sobre el fondo rojo */
+  --sombra-simbolo: drop-shadow(0 .5cqw .6cqw rgba(60, 0, 0, .55));
+
+  /* Tipografías (placeholders) */
+  --font-script: "FuenteScript", "Brush Script MT", "Segoe Script", cursive;
+  --font-titulo: "FuenteTitulo", "Rockwell Extra Bold", "Rockwell", Georgia, serif;
+  --font-texto:  "Korolev Heavy Compressed", "Arial Narrow", sans-serif;
+  --font-boton:  "Korolev Heavy Compressed", "Arial Narrow", sans-serif;
+
+  /* Imagen de fondo opcional (textura pizarra), ej: url("../assets/img/fondo.jpg") */
+  --fondo-imagen: none;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #111;
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body { display: flex; align-items: center; justify-content: center; }
+
+/* Escenario 9:16 que se adapta a la pantalla. 1cqw = 1% del ancho del escenario */
+#escenario {
+  position: relative;
+  width: min(100vw, 100vh * 9 / 16);
+  aspect-ratio: 9 / 16;
+  background: var(--color-fondo) var(--fondo-imagen) center / cover no-repeat;
+  color: var(--color-texto);
+  font-family: var(--font-texto);
+  overflow: hidden;
+  container-type: size;
+}
+
+/* ---------- Pantallas ---------- */
+.pantalla {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s ease;
+}
+.pantalla.activa { opacity: 1; pointer-events: auto; }
+
+.logo { width: 34cqw; margin-top: 5cqw; }
+
+/* ---------- Botón ---------- */
+.boton {
+  font-family: var(--font-boton);
+  font-weight: normal;
+  font-size: 7cqw;
+  line-height: 1;
+  letter-spacing: .03em;
+  color: var(--color-boton-texto);
+  background: var(--color-boton-fondo);
+  border: none;
+  border-radius: .29em;         /* esquinas según la referencia (≈20 px en el botón INICIAR) */
+  padding: 3cqw 10cqw;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.boton:active { transform: scale(.95); }
+
+/* Centrado vertical exacto: se recorta la caja de texto a la altura de las mayúsculas. */
+@supports (text-box: trim-both cap alphabetic) {
+  .boton { text-box: trim-both cap alphabetic; padding-block: 3.7cqw; }
+}
+
+/* ---------- PANTALLA INICIO ---------- */
+#pantalla-inicio { background: url("../assets/img/fondo-inicio.webp") center top / cover no-repeat; }
+
+/* (usado en las pantallas finales) */
+.titulo-grande {
+  font-family: var(--font-titulo); font-weight: 900;
+  font-size: 22cqw; color: var(--color-acento);
+  letter-spacing: .02em; text-align: center; line-height: .95;
+}
+
+.inicio-pie {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  /* Medidas tomadas de la referencia 1125×2000 (1 px = 0.0889cqw):
+     botón 310×119 px con su borde inferior a 89 px del final; texto con 78 px entre líneas */
+  padding: 0 0 7.91cqw;
+  display: flex; flex-direction: column; align-items: center; gap: 2.2cqw;
+  z-index: 3;
+}
+.instruccion { font-size: 5.32cqw; text-align: center; line-height: 1.3; letter-spacing: 0; }
+#btn-iniciar {
+  width: 27.56cqw; height: 10.58cqw;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6.1cqw; letter-spacing: 0;
+}
+
+/* ---------- PANTALLA JUEGO ---------- */
+#pantalla-juego { background: url("../assets/img/fondo-juego.webp") center top / cover no-repeat; }
+
+/* Los valores se ubican dentro del marco dibujado en la imagen de fondo.
+   Coordenadas medidas sobre la imagen 1125×2000 (1 px ≈ 0.0889cqw). */
+.hud {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  color: #1a1a1a;
+  font-family: var(--font-boton);
+  font-size: 5.6cqw;
+  line-height: 1;
+}
+.hud-tiempo, .hud-aciertos {
+  position: absolute;
+  top: 37.33cqw;                /* centro vertical del marco (y = 420 px) */
+  transform: translateY(-50%);
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.hud-tiempo   { left: 25cqw; font-variant-numeric: tabular-nums; }   /* a la derecha del ícono de reloj */
+.hud-aciertos { left: 48cqw; }                                      /* a la derecha de la lupa */
+.hud.urgente .hud-tiempo { color: var(--color-error); animation: latido .5s ease-in-out infinite alternate; }
+
+/* Zona libre bajo la instrucción (que termina en y ≈ 515 px); este fondo no tiene pie */
+.cartas { position: absolute; left: 0; right: 0; top: 48cqw; height: 125cqw; }
+
+.carta {
+  position: absolute;
+  width: 62cqw; height: 62cqw;
+  /* Diseño de la tarjeta: reemplazar assets/img/tarjeta.svg (formato cuadrado) */
+  background: url("../assets/img/tarjeta.svg") center / 100% 100% no-repeat;
+  border-radius: 50%;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.carta-a { left: 5cqw;  top: 1cqw; }
+.carta-b { right: 5cqw; top: 61cqw; }
+.carta.saliendo { transform: scale(.6) rotate(-25deg); opacity: 0; }
+.carta.entrando { transform: scale(.6) rotate(25deg); opacity: 0; transition: none; }
+
+.simbolo {
+  position: absolute;
+  background: none; border: none; padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--esc, 1));
+  transition: filter .15s ease;
+}
+/* Sombra suave para despegar los símbolos del fondo (ajustable en --sombra-simbolo) */
+.simbolo img { width: 100%; height: 100%; display: block; pointer-events: none; filter: var(--sombra-simbolo); }
+.simbolo.seleccionado { filter: drop-shadow(0 0 1.5cqw var(--color-seleccion)) drop-shadow(0 0 .8cqw var(--color-seleccion)); animation: pop .3s ease; }
+.simbolo.correcto { filter: drop-shadow(0 0 2cqw var(--color-correcto)) drop-shadow(0 0 1cqw var(--color-correcto)); animation: pop .4s ease; }
+.simbolo.error { filter: drop-shadow(0 0 2cqw var(--color-error)); animation: sacudir .35s ease; }
+
+/* ---------- PANTALLA GANASTE ---------- */
+#pantalla-ganaste {
+  background: url("../assets/img/fondo-ganaste.webp") center top / cover no-repeat;
+  justify-content: flex-end;
+  padding-bottom: 8cqw;
+}
+/* Botón al 50% del tamaño normal */
+#pantalla-ganaste .boton,
+#pantalla-perdiste .boton { font-size: 3cqw; padding: 1.85cqw 5cqw; }
+
+/* ---------- PANTALLA PERDISTE ---------- */
+#pantalla-perdiste {
+  background: url("../assets/img/fondo-perdiste.webp") center top / cover no-repeat;
+  justify-content: flex-end;
+  padding-bottom: 8cqw;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes pop {
+  50% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(calc(var(--esc, 1) * 1.25)); }
+}
+@keyframes sacudir {
+  20%, 60% { transform: translate(-58%, -50%) rotate(var(--rot, 0deg)) scale(var(--esc, 1)); }
+  40%, 80% { transform: translate(-42%, -50%) rotate(var(--rot, 0deg)) scale(var(--esc, 1)); }
+}
+@keyframes latido { to { transform: scale(1.12); } }
