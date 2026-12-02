@@ -49,11 +49,12 @@ html, body {
 
 body { display: flex; align-items: center; justify-content: center; }
 
-/* Escenario 9:16 que se adapta a la pantalla. 1cqw = 1% del ancho del escenario */
+/* Escenario 3:4 (vertical) que se adapta a la pantalla. 1cqw = 1% del ancho del escenario.
+   Las posiciones se midieron sobre las referencias de 1500×2000 px (15 px = 1cqw). */
 #escenario {
   position: relative;
-  width: min(100vw, 100vh * 9 / 16);
-  aspect-ratio: 9 / 16;
+  width: min(100vw, 100vh * 3 / 4);
+  aspect-ratio: 3 / 4;
   background: var(--color-fondo) var(--fondo-imagen) center / cover no-repeat;
   color: var(--color-texto);
   font-family: var(--font-texto);
@@ -104,59 +105,59 @@ body { display: flex; align-items: center; justify-content: center; }
   letter-spacing: .02em; text-align: center; line-height: .95;
 }
 
+/* La referencia de inicio no trae texto ni botón: se ubican abajo, sobre el degradado de la foto,
+   con el mismo tamaño y posición que en la versión La Crianza (botón 311×122 px a 76 px del borde inferior). */
 .inicio-pie {
   position: absolute; left: 0; right: 0; bottom: 0;
-  /* Medidas tomadas de la referencia 1125×2000 (1 px = 0.0889cqw):
-     botón 310×119 px con su borde inferior a 89 px del final; texto con 78 px entre líneas */
-  padding: 0 0 7.91cqw;
-  display: flex; flex-direction: column; align-items: center; gap: 2.2cqw;
+  padding: 0 0 5.07cqw;
+  display: flex; flex-direction: column; align-items: center; gap: 1.7cqw;
   z-index: 3;
 }
-.instruccion { font-size: 5.32cqw; text-align: center; line-height: 1.3; letter-spacing: 0; }
+.instruccion { font-size: 4cqw; text-align: center; line-height: 1.2; letter-spacing: 0; }
 #btn-iniciar {
-  width: 27.56cqw; height: 10.58cqw;
+  width: 20.8cqw; height: 8.13cqw;
   padding: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 6.1cqw; letter-spacing: 0;
+  font-size: 4.6cqw; letter-spacing: 0;
 }
 
 /* ---------- PANTALLA JUEGO ---------- */
 #pantalla-juego { background: url("../assets/img/fondo-juego.webp") center top / cover no-repeat; }
 
 /* Los valores se ubican dentro del marco dibujado en la imagen de fondo.
-   Coordenadas medidas sobre la imagen 1125×2000 (1 px ≈ 0.0889cqw). */
+   Coordenadas medidas sobre la referencia 1500×2000 (15 px = 1cqw). */
 .hud {
   position: absolute; inset: 0;
   pointer-events: none;
   color: #1a1a1a;
   font-family: var(--font-boton);
-  font-size: 5.6cqw;
+  font-size: 4.85cqw;           /* mayúsculas de ≈ 51–53 px de alto, como en la referencia */
   line-height: 1;
 }
 .hud-tiempo, .hud-aciertos {
   position: absolute;
-  top: 37.33cqw;                /* centro vertical del marco (y = 420 px) */
+  top: 27.83cqw;                /* centro vertical del texto (y = 391–444 px) */
   transform: translateY(-50%);
   white-space: nowrap;
   text-box: trim-both cap alphabetic;
 }
-.hud-tiempo   { left: 25cqw; font-variant-numeric: tabular-nums; }   /* a la derecha del ícono de reloj */
-.hud-aciertos { left: 48cqw; }                                      /* a la derecha de la lupa */
+.hud-tiempo   { left: 30.8cqw; font-variant-numeric: tabular-nums; }   /* texto desde x = 462 px */
+.hud-aciertos { left: 49.27cqw; }                                     /* texto desde x = 739 px */
 .hud.urgente .hud-tiempo { color: var(--color-error); animation: latido .5s ease-in-out infinite alternate; }
 
-/* Zona libre bajo la instrucción (que termina en y ≈ 515 px); este fondo no tiene pie */
-.cartas { position: absolute; left: 0; right: 0; top: 48cqw; height: 125cqw; }
+/* Cartas: círculos de 741 px; A en x 84 / y 624, B en x 675 / y 1177 de la referencia */
+.cartas { position: absolute; inset: 0; }
 
 .carta {
   position: absolute;
-  width: 62cqw; height: 62cqw;
-  /* Diseño de la tarjeta: reemplazar assets/img/tarjeta.svg (formato cuadrado) */
-  background: url("../assets/img/tarjeta.svg") center / 100% 100% no-repeat;
+  width: 49.4cqw; height: 49.4cqw;
+  /* solo el borde blanco, hacia adentro: el fondo se ve a través de la carta como en la referencia */
+  box-shadow: inset 0 0 0 .47cqw var(--color-texto);
   border-radius: 50%;
   transition: transform .3s ease, opacity .3s ease;
 }
-.carta-a { left: 5cqw;  top: 1cqw; }
-.carta-b { right: 5cqw; top: 61cqw; }
+.carta-a { left: 5.6cqw;  top: 41.6cqw; }
+.carta-b { left: 45cqw;   top: 78.47cqw; }
 .carta.saliendo { transform: scale(.6) rotate(-25deg); opacity: 0; }
 .carta.entrando { transform: scale(.6) rotate(25deg); opacity: 0; transition: none; }
 
@@ -178,9 +179,9 @@ body { display: flex; align-items: center; justify-content: center; }
 #pantalla-ganaste {
   background: url("../assets/img/fondo-ganaste.webp") center top / cover no-repeat;
   justify-content: flex-end;
-  padding-bottom: 8cqw;
+  padding-bottom: 6cqw;
 }
-/* Botón al 50% del tamaño normal */
+/* Botón al 50% del tamaño normal, centrado abajo */
 #pantalla-ganaste .boton,
 #pantalla-perdiste .boton { font-size: 3cqw; padding: 1.85cqw 5cqw; }
 
@@ -188,7 +189,7 @@ body { display: flex; align-items: center; justify-content: center; }
 #pantalla-perdiste {
   background: url("../assets/img/fondo-perdiste.webp") center top / cover no-repeat;
   justify-content: flex-end;
-  padding-bottom: 8cqw;
+  padding-bottom: 6cqw;
 }
 
 /* ---------- Animaciones ---------- */
